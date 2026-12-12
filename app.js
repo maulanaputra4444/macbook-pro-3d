@@ -1,7 +1,7 @@
 import { setupFeatures } from './features.js'
 import * as T from './three.module.js'
 import { loadModel } from './model.js'
-import { calloutLayout, screenMarker, positionCamera, controls } from './camera.js'
+import { initial, calloutLayout, screenMarker, positionCamera, controls } from './camera.js'
 
 const $=s=>document.querySelector(s)
 setupFeatures(document)
@@ -129,7 +129,13 @@ async function main(){
     renderer.render(scene,camera)
     document.body.classList.add('ready')
   }
-  const refresh=controls(canvas,draw,tap)
+  const refresh=controls(canvas,view=>{
+    try {
+      draw(view)
+    } catch(error) {
+      reportFailure(error)
+    }
+  },tap)
   for(const swatch of document.querySelectorAll('[data-finish]'))swatch.onclick=()=>{
     model.finish(swatch.dataset.finish==='Silver')
     $('[data-finish][aria-pressed=true]').setAttribute('aria-pressed','false')
@@ -138,7 +144,12 @@ async function main(){
     refresh()
   }
 }
-main().catch(error=>{
+function reportFailure(error){
+  document.body.classList.remove('ready')
+  $('#screen-marker').hidden=true
+  $('#screen-specs').hidden=true
+  $('#leader').hidden=true
   console.error(error)
-  $('#status').textContent='3D unavailable. Open in a WebGL 2 browser with hardware acceleration enabled.'
-})
+  $('#status').textContent='Could not display the 3D model. Reload the page or try a browser with WebGL 2 enabled.'
+}
+main().catch(reportFailure)

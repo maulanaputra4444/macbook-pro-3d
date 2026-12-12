@@ -58,13 +58,35 @@ export function assemble(gltf, buffer, textures) {
   return { group, screen, finish }
 }
 
+async function fetchAsset(url) {
+  const response=await fetch(url)
+  if(!response.ok)throw new Error(url+' returned '+response.status)
+  return response
+}
+
+async function geometryBuffer() {
+  const compressed=document.querySelector('link[data-geometry]')
+  if(compressed && typeof DecompressionStream==='function'){
+    try {
+      const response=await fetchAsset(compressed.href)
+      const stream=response.body.pipeThrough(new DecompressionStream('gzip'))
+      return await new Response(stream).arrayBuffer()
+    } catch(error) {
+      console.warn('Falling back to the original geometry',error)
+    }
+  }
+  return (await fetchAsset('model/scene.bin')).arrayBuffer()
+}
+
 export async function loadModel() {
   const data=globalThis.showroomData
   const loader=new T.TextureLoader()
-  const gltf = data?.gltf ?? await fetch('model/scene.gltf').then(r=>r.json())
-  const [buffer,...textures] = await Promise.all([
-    data ? Uint8Array.from(atob(data.bin),c=>c.charCodeAt(0)).buffer : fetch('model/scene.bin').then(r=>r.arrayBuffer()),
-    ...gltf.images.map((item,i)=>loader.loadAsync(data?.images[i] ?? 'model/'+item.uri))
+  const metadata=data?.gltf ?? fetchAsset('model/scene.gltf').then(r=>r.json())
+  const bufferTask=data ? Uint8Array.from(atob(data.bin),c=>c.charCodeAt(0)).buffer : geometryBuffer()
+  const [gltf,buffer,textures]=await Promise.all([
+    metadata,bufferTask,
+    Promise.resolve(metadata).then(g=>Promise.all(g.images.map((item,i)=>
+      loader.loadAsync(data?.images[i] ?? 'model/'+item.uri))))
   ])
   return assemble(gltf,buffer,textures)
 }

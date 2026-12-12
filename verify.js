@@ -156,3 +156,36 @@ for(const [i,card] of cards.entries()){
   assert.ok(!interest.open && !demo.hidden && get('#confirmation').hidden)
 }
 console.log('Passed page scrolling, feature cards, CTA, finish selection, demo submit and reset checks')
+
+// Run app.js through its first animation frame, including its actual camera imports.
+// Stub the browser and GPU only. A missing binding in draw must fail this test.
+const elements=new Map()
+const readyClasses=new Set()
+document.body={classList:{add:k=>readyClasses.add(k),remove:k=>readyClasses.delete(k)}}
+document.querySelector=key=>{
+  if(!elements.has(key))elements.set(key,{style:{},addEventListener(){},querySelector:document.querySelector})
+  return elements.get(key)
+}
+document.querySelectorAll=()=>[]
+document.addEventListener=()=>{}
+document.createElement=()=>({getContext:()=>({
+  createLinearGradient:()=>({addColorStop(){}}),fillRect(){}
+})})
+Object.assign(document.querySelector('canvas'),{clientWidth:1280,clientHeight:800})
+globalThis.devicePixelRatio=1
+let rendered=false
+globalThis.testThree={...T,
+  WebGLRenderer:class {setPixelRatio(){} setSize(){} render(){rendered=true}},
+  PMREMGenerator:class {fromEquirectangular(){return {texture:new T.Texture()}} dispose(){}}
+}
+globalThis.testModel={group,screen,finish}
+const entry=fs.readFileSync('app.js','utf8')
+  .replace("import * as T from './three.module.js'","const T=globalThis.testThree")
+  .replace("import { loadModel } from './model.js'","const loadModel=async()=>globalThis.testModel")
+  .replaceAll("from './","from '"+new URL('.',import.meta.url).href)
+render=null
+await import('data:text/javascript;base64,'+Buffer.from(entry).toString('base64'))
+assert.equal(typeof render,'function')
+render(100)
+assert.ok(rendered && readyClasses.has('ready'),'First frame should render and clear loading status')
+console.log('Passed first-frame startup check')
