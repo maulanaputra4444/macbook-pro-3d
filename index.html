@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MacBook Pro Touchscreen &mdash; Touch Beyond Limits</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stage" id="showroom">
+<header>
+  <div class="brand"><img src="apple.svg" alt="Apple"><span>MacBook Pro</span></div>
+  <nav>
+    <a href="#features" class="feature-link">Features <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></a>
+    <button id="details">Product details <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8m-4-4v8"/></svg></button>
+    <button class="cta" data-interest aria-haspopup="dialog">Register interest</button>
+    <button id="expand" aria-label="Fullscreen" title="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+  </nav>
+</header>
+<main>
+  <div class="intro"><h1>Welcome to MacBook Pro.</h1><p>Touch Beyond Limits.</p></div>
+  <div class="shadow"></div>
+  <canvas aria-label="3D MacBook Pro. Drag or use arrow keys to orbit. Scroll, pinch or use plus and minus to zoom. Press R to reset. Tap the display to create a ripple." tabindex="0"></canvas>
+  <button id="screen-marker" hidden aria-label="Display specifications" aria-expanded="false" aria-controls="screen-specs" title="Display specifications">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+  </button>
+  <div id="leader" hidden></div>
+  <aside hidden id="screen-specs" aria-labelledby="screen-title">
+
+    <button id="close-specs" aria-label="Close display specifications"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <small>Display</small>
+    <h2 id="screen-title">Liquid Retina XDR</h2>
+    <dl>
+      <dt>Screen size</dt><dd>14.2 inches</dd>
+      <dt>Backlight</dt><dd>Mini-LED</dd>
+      <dt>ProMotion</dt><dd>Up to 120 Hz</dd>
+    </dl>
+
+</aside>
+  <div id="status" role="status">Loading MacBook Pro&hellip;</div>
+</main>
+<footer>
+  <div class="finishes" role="group" aria-label="Finish">
+    <button data-finish="Space Black" aria-label="Space Black" title="Space Black" aria-pressed="true"></button>
+    <button data-finish="Silver" aria-label="Silver" title="Silver" aria-pressed="false"></button>
+    <span id="finish" aria-live="polite">Space Black</span>
+  </div>
+  <div class="toolbar" role="group" aria-label="Camera controls">
+    <button id="minus" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <output id="percent">100%</output>
+    <button id="plus" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <i></i>
+    <button id="reset" title="Reset camera (R)"><svg viewBox="0 0 24 24"><path d="M3.5 10A8.5 8.5 0 1 1 5 17M3.5 4.5V10H9"/></svg>Reset View</button>
+  </div>
+  <div class="hint"><svg viewBox="0 0 32 24"><path d="M14 18C7 18 2 15.4 2 12s6-6 14-6 14 2.6 14 6c0 2.3-2.7 4.3-7 5.3M11 14l4 4-4 4"/></svg>Drag to orbit</div>
+</footer>
+</div>
+<section id="features" aria-labelledby="features-title">
+  <div class="feature-heading">
+    <h2 id="features-title">Explore the features.</h2>
+    <a href="#showroom">Back to 3D <span aria-hidden="true">&uarr;</span></a>
+  </div>
+  <div class="cards">
+    <button class="feature" aria-haspopup="dialog" data-copy="In this concept, you can reach into your work directly. Pinch to inspect a detail or swipe through a sequence of images. In the showroom, tap the display to send a ripple across the glass.">
+      <img src="touch.avif" alt="">
+      <span><small>Touchscreen concept</small><strong>Make edits by touch.</strong></span>
+    </button>
+    <button class="feature" aria-haspopup="dialog" data-copy="Move photos straight from an SDXC card, connect a monitor over HDMI, or use Thunderbolt for external storage. MagSafe keeps a charging cable off your data ports.">
+      <img src="ports.avif" alt="">
+      <span><small>Connectivity</small><strong>From camera to screen.</strong></span>
+    </button>
+    <button class="feature" aria-haspopup="dialog" data-copy="Choose the deep charcoal of Space Black or the brighter aluminum of Silver. Switch between both finishes in the showroom and rotate the MacBook to compare the way each catches the light.">
+      <img src="finishes.jpg" alt="">
+      <span><small>Aluminum enclosure</small><strong>Two distinct finishes.</strong></span>
+    </button>
+  </div>
+  <div class="invitation">
+    <div><h3>Interested in the touchscreen concept?</h3><p>Try the demo form. Your details stay on this page.</p></div>
+    <button class="cta" data-interest aria-haspopup="dialog">Register interest <span aria-hidden="true">&rarr;</span></button>
+  </div>
+</section>
+<dialog aria-labelledby="info">
+  <article>
+    <form method="dialog"><button aria-label="Close details"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+    <small>14-inch MacBook Pro</small>
+    <h2 id="info">Touchscreen concept</h2>
+    <img src="touch.avif" alt="Touch interaction on a MacBook display">
+    <p>Tap the 3D display to send a ripple across the glass. Drag to turn the MacBook, or pinch to explore the keyboard and ports up close.</p>
+    <dl><dt>Display</dt><dd>Liquid Retina XDR</dd><dt>Chip</dt><dd>Apple M5</dd><dt>Enclosure</dt><dd>Aluminum</dd><dt>Finishes</dt><dd>Space Black, Silver</dd></dl>
+    <small>3D model by Apple User on Sketchfab</small>
+  </article>
+</dialog>
+
+<dialog id="feature-detail" aria-labelledby="feature-title">
+  <article>
+    <button class="dismiss" aria-label="Close feature">&times;</button>
+    <small></small>
+    <h2 id="feature-title"></h2>
+    <img alt="">
+    <p></p>
+    <button class="cta" data-interest aria-haspopup="dialog">Register interest</button>
+  </article>
+</dialog>
+<dialog id="interest" aria-labelledby="interest-title">
+  <article>
+    <button class="dismiss" aria-label="Close demo form">&times;</button>
+    <small>MacBook Pro &middot; Demo form</small>
+    <h2 id="interest-title">Register interest</h2>
+    <form id="demo" method="dialog" autocomplete="off">
+      <p>Use sample details. Nothing is sent or saved.</p>
+      <label>Name<input required maxlength="80" pattern=".*\S.*" placeholder="Alex Morgan" autocomplete="off"></label>
+      <label>Email address<input required type="email" maxlength="254" placeholder="alex@example.com" autocomplete="off"></label>
+      <label>Preferred finish<select id="preference"><option>Space Black</option><option>Silver</option></select></label>
+      <button class="cta" type="submit">Submit demo</button>
+    </form>
+    <div id="confirmation" hidden>
+      <p role="status">Simulation complete. No registration was created and no email will be sent.</p>
+      <button class="cta" id="done">Done</button>
+    </div>
+  </article>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.vercel/
+.env*
+Showroom.html
+Style-preview.html
+Showroom-source.zip
+preview.mjs
+Assets & Descriptions/
+Macbook Pro 3D Model/
+Creative Direction.md
+/*.webp
+*.bundle
